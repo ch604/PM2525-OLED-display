@@ -134,9 +134,9 @@ char sevenSeg2char(uint8_t input);
     0x80, 0x00, 0x80, 0x0f, 0x00, 0x00, 0x00, 0x00};
 
    
-// construtor usage U8G2_SSD1322_NHD_256X64_1_4W_HW_SPI(rotation, cs, dc [, reset]) [page buffer, size = 256 bytes]
-// The _2_ variant (512 bytes) halves the draw passes but leaves only ~110 bytes of stack on a Nano, which is too risky.
-    U8G2_SSD1322_NHD_256X64_1_4W_HW_SPI u8g2(U8G2_R2, 5, 3, 4); // OLED init
+// construtor usage U8G2_SSD1322_NHD_256X64_2_4W_HW_SPI(rotation, cs, dc [, reset]) [page buffer, size = 512 bytes]
+// 2-page buffer: half as many draw passes as the _1_ variant (256 bytes). Needs ~512 bytes of RAM; check the compiler RAM report.
+    U8G2_SSD1322_NHD_256X64_2_4W_HW_SPI u8g2(U8G2_R2, 5, 3, 4); // OLED init
 
 
 void setup(void) {
