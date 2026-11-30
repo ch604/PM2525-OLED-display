@@ -9,7 +9,7 @@
 
 void receiveEvent(int count);
 void transcode();
-void DrawInvStr(int xpos, int ypos, char DispStr[], int lgth);
+void DrawInvStr(int xpos, int ypos, const char *DispStr);
 char sevenSeg2char(uint8_t input);
 
     // The ISR only fills rxFrame and sets flags; loop() copies it to frame[] and renders.
@@ -26,7 +26,7 @@ char sevenSeg2char(uint8_t input);
    // Ohms glyph
     #define OMEGA_width 14
     #define OMEGA_height 16
-    static unsigned char OMEGA_bits[] = {
+    static const unsigned char OMEGA_bits[] PROGMEM = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xe0, 0x01,
     0xf8, 0x07, 0x1c, 0x0e, 0x0c, 0x0c, 0x06, 0x18,
     0x06, 0x18, 0x06, 0x18, 0x06, 0x18, 0x0c, 0x0c,
@@ -35,7 +35,7 @@ char sevenSeg2char(uint8_t input);
    // zap glyph
     #define ZAP_width 12
     #define ZAP_height 9
-    static unsigned char ZAP_bits[] = {
+    static const unsigned char ZAP_bits[] PROGMEM = {
     0x00, 0x08, 0x00, 0x0c, 0x20, 0x06, 0x70, 0x03,
     0xd8, 0x01, 0x8d, 0x00, 0x07, 0x00, 0x07, 0x00,
     0x0f, 0x00}; 
@@ -43,68 +43,68 @@ char sevenSeg2char(uint8_t input);
  // S glyph
     #define S_width 5
     #define S_height 7
-    static unsigned char S_bits[] = {
+    static const unsigned char S_bits[] PROGMEM = {
     0x0e, 0x01, 0x01, 0x0e, 0x10, 0x10, 0x0e};
 
  // up arrow 2 ( on the top left corner
     #define UPARROW2_width 7
     #define UPARROW2_height 7
-    static unsigned char UPARROW2_bits[] = {
+    static const unsigned char UPARROW2_bits[] PROGMEM = {
     0x08, 0x1c, 0x2a, 0x49, 0x08, 0x08, 0x08};
      
  // decimal dot  
     #define DP_width 2
     #define DP_height 2
-    static unsigned char DP_bits[] = {
+    static const unsigned char DP_bits[] PROGMEM = {
     0x03, 0x03};
     
  // loudspeaker glyph 
     #define lsp_width 8
     #define lsp_height 7
-    static unsigned char lsp_bits[] = {
+    static const unsigned char lsp_bits[] PROGMEM = {
     0x60, 0x50, 0x4e, 0x46, 0x4e, 0x50, 0x60};
 
     
   // diode glyph
     #define diode_width 8
     #define diode_height 7
-    static unsigned char diode_bits[] = {
+    static const unsigned char diode_bits[] PROGMEM = {
     0x00, 0x24, 0x34, 0xff, 0x34, 0x24, 0x00};
 
     // DC glyph
     #define DC_width 8
     #define DC_height 6
-    static unsigned char DC_bits[] = {
+    static const unsigned char DC_bits[] PROGMEM = {
     0xff, 0x00, 0x00, 0xdb, 0x00, 0x00};
     
    // AC glyph
     #define AC_width 7
     #define AC_height 3
-    static unsigned char AC_bits[] = {
+    static const unsigned char AC_bits[] PROGMEM = {
     0x06, 0x49, 0x30};
 
    // DC glygh on to of the AC symbol
     #define DCAC_width 7
     #define DCAC_height 1
-    static unsigned char DCAC_bits[] = {
+    static const unsigned char DCAC_bits[] PROGMEM = {
     0x7f};
 
    // DOWN ARROW on upper right
     #define DNARROW_width 5
     #define DNARROW_height 3
-    static unsigned char DNARROW_bits[] = {
+    static const unsigned char DNARROW_bits[] PROGMEM = {
     0x11, 0x0a, 0x04};
 
    // UP ARROW on the upper right
     #define UPARROW_width 5
     #define UPARROW_height 3
-    static unsigned char UPARROW_bits[] = {
+    static const unsigned char UPARROW_bits[] PROGMEM = {
     0x04, 0x0a, 0x11};   
 
    // Z glyph
     #define Z_width 9
     #define Z_height 11
-    static unsigned char Z_bits[] = {
+    static const unsigned char Z_bits[] PROGMEM = {
     0x00, 0x00, 0xfc, 0x00, 0x80, 0x00, 0x40, 0x00,
     0x20, 0x00, 0x10, 0x00, 0x08, 0x00, 0x04, 0x00,
     0x02, 0x00, 0x7e, 0x00, 0x00, 0x00};
@@ -112,13 +112,13 @@ char sevenSeg2char(uint8_t input);
    // function arrows at the bottom line (won't line up with the bezel though)
     #define FCTARROW_width 5
     #define FCTARROW_height 6
-    static unsigned char FCTARROW_bits[] = {
+    static const unsigned char FCTARROW_bits[] PROGMEM = {
     0x04, 0x04, 0x04, 0x1f, 0x0e, 0x04};
     
    // rising edge 
     #define R_EDGE_width 14
     #define R_EDGE_height 16
-    static unsigned char R_EDGE_bits[] = {
+    static const unsigned char R_EDGE_bits[] PROGMEM = {
     0x00, 0x00, 0x00, 0x00, 0x80, 0x0f, 0x80, 0x00,
     0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0xc0, 0x01,
     0xe0, 0x03, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00,
@@ -127,7 +127,7 @@ char sevenSeg2char(uint8_t input);
    // fallling edge 
     #define F_EDGE_width 14
     #define F_EDGE_height 16
-    static unsigned char F_EDGE_bits[] = {
+    static const unsigned char F_EDGE_bits[] PROGMEM = {
     0x00, 0x00, 0x00, 0x00, 0xfc, 0x00, 0x80, 0x00,
     0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0xe0, 0x03,
     0xc0, 0x01, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00,
@@ -141,6 +141,7 @@ char sevenSeg2char(uint8_t input);
 
 void setup(void) {
  u8g2.begin();
+ u8g2.setFontMode(1);             // transparent font mode for all text
  u8g2.setBusClock(8000000);       // 8 MHz SPI (Nano max). If the display glitches, lower this.
 //Serial.begin(9600);           // start serial interface for debugging purposes only .comment out in real life
 
@@ -169,144 +170,102 @@ void loop(void){
 }
 // the host drops a data frame every 30ms triggering an event . the received data are stored in frame[] in the right order
 // then decoded to be displayed
-// 
+//
+
+// ************************* segment tables ***********************
+// Each entry means: "if (frame[b] & m) draw this at x,y". Tables live in flash (PROGMEM) to save RAM.
+#define Y0 13                         // y of the first text line
+
+struct Lbl { uint8_t b, m, x, y; char s[7]; };                            // text label
+struct Img { uint8_t b, m, x, y, w, h; const unsigned char *bits; };      // XBM glyph
+
+// plain labels (small font)
+static const Lbl LABELS[] PROGMEM = {
+  {16,0x02,   0,Y0,    "REM"},   {16,0x20,  16,Y0,    "SRQ"},   {17,0x02,  32,Y0,    "LSTN"},
+  {18,0x20,  52,Y0,    "TLK"},   {18,0x02,  68,Y0,    "ONLY"},
+  { 2,0x10, 172,Y0+10, "2w"},    { 1,0x04, 180,Y0+10, "4w"},    { 2,0x40, 180,Y0+20, "HF"},
+  {17,0x01,   0,Y0+50, "M RNG"}, {17,0x04,  24,Y0+50, "S TRG"}, {18,0x80,  52,Y0+50, "SPEED"},
+  {19,0x80,  97,Y0+50, "FILT"},  {19,0x40, 117,Y0+50, "NULL"},  {19,0x01, 140,Y0+50, "HOLD"},
+  {19,0x04, 160,Y0+50, "PROBE"}
+};
+
+// black-on-white labels
+static const Lbl INV_LABELS[] PROGMEM = {
+  { 1,0x01, 172,Y0,    "SHFT"},  { 1,0x20, 192,Y0,    "LIM"},   { 0,0x02, 208,Y0,    "DELTA%"},
+  { 1,0x10, 192,Y0+10, "CAL"},   { 0,0x01, 212,Y0+10, "AX+B"},
+  { 1,0x40, 192,Y0+20, "MIN"},   { 0,0x04, 212,Y0+20, "MAX"},
+  { 1,0x80, 192,Y0+30, "READ"},  { 0,0x08, 212,Y0+30, "BURST"},
+  { 0,0x10, 192,Y0+40, "SEQU"},  { 0,0x20, 212,Y0+40, "DELAY"},
+  {17,0x10, 192,Y0+50, "ZERO"},  {17,0x20, 212,Y0+50, "SET"}
+};
+
+#define IMG(b,m,x,y,g) {b,m,x,y,g##_width,g##_height,g##_bits}
+static const Img IMAGES[] PROGMEM = {
+  IMG( 1,0x02, 160,Y0-6,  lsp),     IMG( 2,0x20, 160,Y0+4,  diode),
+  IMG( 0,0x40, 180,Y0+29, AC),      IMG( 0,0x80, 180,Y0+36, DC),     IMG( 2,0x80, 180,Y0+26, DCAC),
+  IMG( 2,0x01, 172,Y0+18, DNARROW), IMG( 2,0x02, 172,Y0+13, UPARROW), IMG( 2,0x04, 168,Y0+26, Z),
+  // bottom line
+  IMG(16,0x01,   0,Y0+6,  ZAP),     IMG(16,0x10,  18,Y0+6,  UPARROW2),
+  IMG(17,0x08,  45,Y0+44, FCTARROW),IMG(18,0x08,  90,Y0+44, FCTARROW),
+  IMG(19,0x10, 133,Y0+44, FCTARROW),IMG(19,0x08, 182,Y0+44, FCTARROW),
+  IMG(19,0x02, 146,Y0+6,  S)
+};
+
+static const uint8_t BAR_MASK[8]   PROGMEM = {0x02,0x01,0x04,0x08,0x80,0x40,0x10,0x20}; // bargraph segment masks (same order in frame[8], then frame[7])
+static const uint8_t SPEED_MASK[4] PROGMEM = {0x40,0x10,0x01,0x04};                     // SPEED 1..4
+static const uint8_t DOT_BYTE[7]   PROGMEM = {16,14,13,12,11,10,9};                     // frame byte holding each decimal point
+
+#define NELEM(a) (sizeof(a)/sizeof((a)[0]))
+
 void transcode() {               // the host drops a data frame every 30ms. the received data are stored in frame[] in the right order
-  
-    int yfirtsline = 13;
-    char StrDisp[10];
-    uint8_t  i, j;  /* index des tableaux sur 8 bit aulieu de 16, on est sur un MCU 8 bit, les calculs en 16, c'est en gros 2 calculs de 8 */
-    uint16_t  lvalintU16; /* la valeur est en non signé, sur certains MCU, on a un petit gain */
-    uint8_t  frame0, frame1,  frame2, frame7, frame8, frame9, frame10, frame11, frame12, frame13, frame14, frame16, frame17, frame18, frame19; 
-      
+    const int yfirtsline = Y0;
+    uint8_t  i, j;
+    uint16_t  lvalintU16;
+
   u8g2.firstPage();
   do {
 
-    
-    u8g2.setFont(u8g2_font_tom_thumb_4x6_tr);   // font for the functions display 
-    
-    /* evite le recalcul de toutes les adresses à chaque accès au tableau */
-    /* En gros, à chaque accès a un élément d'un tableau, le code qui est executé est complexe car il recalcule généralement, à chaque fois, l'adresse de la varioable*/
-    /* a chatque frame[x], le code correspondant est &frame+x*sizeof(variable) et sur cetains MCU, une multiplication, c'est plusieurs cycles d'horloge*/ 
-    frame0 = frame[0];
-    frame1 = frame[1];
-    frame2 = frame[2]; 
-    frame7  = frame[7];
-    frame8 = frame[8];
-    frame9 = frame[9]; 
-    frame10 = frame[10];
-    frame11  = frame[11];
-    frame12 = frame[12];
-    frame13 = frame[13]; 
-    frame14 = frame[14]; 
-    frame16 = frame[16]; 
-    frame17 = frame[17]; 
-    frame18 = frame[18]; 
-    frame19 = frame[19];
+    u8g2.setFont(u8g2_font_tom_thumb_4x6_tr);   // font for the functions display
 
-    /* if (frame16&0x02) c en'est pas terrible point de vue qualité logicielle mais 
-    niveau rapidité ok, d'un point de vue qualitté soft, il faudrait écrire if ((frame16&0x02)==1)  */
-    if (frame16&0x02){u8g2.drawStr(0,yfirtsline,"REM" );}
-    if (frame16&0x20){u8g2.drawStr(16,yfirtsline,"SRQ" );}
-    if (frame17&0x02){u8g2.drawStr(32,yfirtsline,"LSTN" );}
-    if (frame18&0x20){u8g2.drawStr(52,yfirtsline,"TLK" );}
-    if (frame18&0x02){u8g2.drawStr(68,yfirtsline,"ONLY" );}
-    
-    /// todo
-    if (frame19&0x20){u8g2.drawStr(88,yfirtsline,"|");} //Z1 bargraph 
-    if (frame8&0x02){u8g2.drawStr(88+4,yfirtsline,".");} //2
-    if (frame8&0x01){u8g2.drawStr(88+8,yfirtsline,".");}//3
-    if (frame8&0x04){u8g2.drawStr(88+12,yfirtsline,".");} //4
-    if (frame8&0x08){u8g2.drawStr(88+16,yfirtsline,".");} //5
-    if (frame8&0x80){u8g2.drawStr(88+20,yfirtsline,".");} //6
-    if (frame8&0x40){u8g2.drawStr(88+24,yfirtsline,".");}//7
-    if (frame8&0x10){u8g2.drawStr(88+28,yfirtsline,".");}//8
-    if (frame8&0x20){u8g2.drawStr(88+32,yfirtsline,".");}//9
-    if (frame7&0x02){u8g2.drawStr(88+36,yfirtsline,".");}//10
-    if (frame7&0x01){u8g2.drawStr(88+40,yfirtsline,".");}//11
-    if (frame7&0x04){u8g2.drawStr(88+44,yfirtsline,".");}//12
-    if (frame7&0x08){u8g2.drawStr(88+48,yfirtsline,".");}//13
-    if (frame7&0x80){u8g2.drawStr(88+52,yfirtsline,".");}//14
-    if (frame7&0x40){u8g2.drawStr(88+56,yfirtsline,".");}//15
-    if (frame7&0x10){u8g2.drawStr(88+60,yfirtsline,".");}//16
-    if (frame7&0x20){u8g2.drawStr(88+64,yfirtsline,"|");}//17
+    for (i = 0; i < NELEM(LABELS); i++) {
+      Lbl t; memcpy_P(&t, &LABELS[i], sizeof t);
+      if (frame[t.b] & t.m) u8g2.drawStr(t.x, t.y, t.s);
+    }
 
-    if (frame2&0x10){u8g2.drawStr(172,yfirtsline+10,"2w" );}
-    if (frame1&0x04){u8g2.drawStr(180,yfirtsline+10,"4w" );}
-    if (frame2&0x40){u8g2.drawStr(180,yfirtsline+20,"HF" );}
-    
-    /* /!\ les strcpy sont gourmands en temps CPU, voir éventuellement la ré écriture de la fct */
-    if (frame1&0x01){strcpy (StrDisp,"SHFT");
-    DrawInvStr ( 172,yfirtsline,StrDisp, strlen(StrDisp));}   
-    if (frame1&0x20){strcpy (StrDisp,"LIM");
-    DrawInvStr ( 192,yfirtsline,StrDisp, strlen(StrDisp));}
-    if (frame0&0x02){strcpy (StrDisp,"DELTA%");
-    DrawInvStr ( 208,yfirtsline,StrDisp, strlen(StrDisp));}
-    if (frame1&0x10){strcpy (StrDisp,"CAL");
-    DrawInvStr ( 192,yfirtsline+10,StrDisp, strlen(StrDisp));}
-    if (frame0&0x01){strcpy (StrDisp,"AX+B");
-    DrawInvStr ( 212,yfirtsline+10,StrDisp, strlen(StrDisp));}
-    if (frame1&0x40){strcpy (StrDisp,"MIN");
-    DrawInvStr ( 192,yfirtsline+20,StrDisp, strlen(StrDisp));}
-    if (frame0&0x04){strcpy (StrDisp,"MAX");
-    DrawInvStr ( 212,yfirtsline+20,StrDisp, strlen(StrDisp));}
-    if (frame1&0x80){strcpy (StrDisp,"READ");
-    DrawInvStr ( 192,yfirtsline+30,StrDisp, strlen(StrDisp));}
-    if (frame0&0x08){strcpy (StrDisp,"BURST");
-    DrawInvStr ( 212,yfirtsline+30,StrDisp, strlen(StrDisp));}
-    if (frame0&0x10){strcpy (StrDisp,"SEQU");
-    DrawInvStr ( 192,yfirtsline+40,StrDisp, strlen(StrDisp));}
-    if (frame0&0x20){strcpy (StrDisp,"DELAY");
-    DrawInvStr ( 212,yfirtsline+40,StrDisp, strlen(StrDisp));}
-    if (frame17&0x10){strcpy (StrDisp,"ZERO");
-    DrawInvStr ( 192,yfirtsline+50,StrDisp, strlen(StrDisp));}
-    if (frame17&0x20){strcpy (StrDisp,"SET");
-    DrawInvStr ( 212,yfirtsline+50,StrDisp, strlen(StrDisp));}
+    // bargraph: Z1 marker, 15 dots, Z17 marker
+    if (frame[19]&0x20) u8g2.drawGlyph(88, Y0, '|');
+    for (i = 0; i < 16; i++) {
+      if (frame[i < 8 ? 8 : 7] & pgm_read_byte(&BAR_MASK[i & 7]))
+        u8g2.drawGlyph(92 + 4*i, Y0, i == 15 ? '|' : '.');
+    }
 
-    if (frame1&0x02){u8g2.drawXBM( 160, yfirtsline-6, lsp_width, lsp_height, lsp_bits);}
-    if (frame2&0x20){u8g2.drawXBM( 160, yfirtsline+4, diode_width, diode_height, diode_bits);}
-    if (frame0&0x40){u8g2.drawXBM( 180, yfirtsline+29, AC_width, AC_height, AC_bits);}
-    if (frame0&0x80){u8g2.drawXBM( 180, yfirtsline+36, DC_width, DC_height, DC_bits);}
-    if (frame2&0x80){u8g2.drawXBM( 180, yfirtsline+26, DCAC_width, DCAC_height, DCAC_bits);}
-    if (frame2&0x01){u8g2.drawXBM( 172, yfirtsline+18, DNARROW_width, DNARROW_height, DNARROW_bits);}
-    if (frame2&0x02){u8g2.drawXBM( 172, yfirtsline+13, UPARROW_width, UPARROW_height, UPARROW_bits);}
-    if (frame2&0x04){u8g2.drawXBM( 168, yfirtsline+26, Z_width, Z_height, Z_bits);}
+    for (i = 0; i < 4; i++) { // SPEED 1..4
+      if (frame[18] & pgm_read_byte(&SPEED_MASK[i])) u8g2.drawGlyph(72 + 4*i, Y0+50, '1' + i);
+    }
 
-    // bottom line
-    if (frame16&0x01){u8g2.drawXBM( 0, yfirtsline+6, ZAP_width, ZAP_height, ZAP_bits);}
-    if (frame16&0x10){u8g2.drawXBM( 18, yfirtsline+6, UPARROW2_width, UPARROW2_height, UPARROW2_bits);}
-    if (frame17&0x01){u8g2.drawStr(0,yfirtsline+50,"M RNG" );}
-    if (frame17&0x04){u8g2.drawStr(24,yfirtsline+50,"S TRG" );}
-    if (frame17&0x08){u8g2.drawXBM( 45, yfirtsline+44, FCTARROW_width, FCTARROW_height, FCTARROW_bits);}
-    if (frame18&0x80){u8g2.drawStr(52,yfirtsline+50,"SPEED" );}
-    if (frame18&0x40){u8g2.drawStr(72,yfirtsline+50,"1" );} 
-    if (frame18&0x10){u8g2.drawStr(76,yfirtsline+50,"2" );}  
-    if (frame18&0x01){u8g2.drawStr(80,yfirtsline+50,"3" );}  
-    if (frame18&0x04){u8g2.drawStr(84,yfirtsline+50,"4" );}  
-    if (frame18&0x08){u8g2.drawXBM( 90, yfirtsline+44, FCTARROW_width, FCTARROW_height, FCTARROW_bits);}
-    if (frame19&0x80){u8g2.drawStr(97,yfirtsline+50,"FILT" );} 
-    if (frame19&0x40){u8g2.drawStr(117,yfirtsline+50,"NULL" );}  
-    if (frame19&0x10){u8g2.drawXBM( 133, yfirtsline+44, FCTARROW_width, FCTARROW_height, FCTARROW_bits);}
-    if (frame19&0x01){u8g2.drawStr(140,yfirtsline+50,"HOLD" );}  
-    if (frame19&0x04){u8g2.drawStr(160,yfirtsline+50,"PROBE" );}  
-    if (frame19&0x08){u8g2.drawXBM( 182, yfirtsline+44, FCTARROW_width, FCTARROW_height, FCTARROW_bits);}
-    if (frame19&0x02){u8g2.drawXBM(146, yfirtsline+6, S_width, S_height, S_bits);}
+    for (i = 0; i < NELEM(INV_LABELS); i++) {
+      Lbl t; memcpy_P(&t, &INV_LABELS[i], sizeof t);
+      if (frame[t.b] & t.m) DrawInvStr(t.x, t.y, t.s);
+    }
 
-    // dots
-    if (frame16&0x80){u8g2.drawXBM(20, yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame14&0x08){u8g2.drawXBM(20+17, yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame13&0x08){u8g2.drawXBM(20+(2*17), yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame12&0x08){u8g2.drawXBM(20+(3*17), yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame11&0x08){u8g2.drawXBM(20+(4*17), yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame10&0x08){u8g2.drawXBM(20+(5*17), yfirtsline+34, DP_width, DP_height, DP_bits);}
-    if (frame9&0x08){u8g2.drawXBM(20+(6*17), yfirtsline+34, DP_width, DP_height, DP_bits);}
-    // if (frame[2]&0x08){u8g2.drawXBM(20+12+(7*17), yfirtsline+34, DP_width, DP_height, DP_bits); // originally used to draw the legs
-    //                   u8g2.drawXBM(20+26+(7*17), yfirtsline+34, DP_width, DP_height, DP_bits);} // of the omega symbol useless here
+    for (i = 0; i < NELEM(IMAGES); i++) {
+      Img t; memcpy_P(&t, &IMAGES[i], sizeof t);
+      if (frame[t.b] & t.m) u8g2.drawXBMP(t.x, t.y, t.w, t.h, t.bits);
+    }
+
+    // decimal points
+    for (i = 0; i < 7; i++) {
+      if (frame[pgm_read_byte(&DOT_BYTE[i])] & (i == 0 ? 0x80 : 0x08))
+        u8g2.drawXBMP(20 + 17*i, Y0+34, DP_width, DP_height, DP_bits);
+    }
+    // if (frame[2]&0x08){u8g2.drawXBMP(20+12+(7*17), yfirtsline+34, DP_width, DP_height, DP_bits); // originally used to draw the legs
+    //                   u8g2.drawXBMP(20+26+(7*17), yfirtsline+34, DP_width, DP_height, DP_bits);} // of the omega symbol useless here
         
     // second line actual value display + units
 
-    u8g2.setFont(u8g2_font_inr19_mf); // font for  value display 
-     if (frame16&0x04){u8g2.drawStr(4,yfirtsline+36,"+" );} // polarity sign
-    else if (frame16&0x40) {u8g2.drawStr(4,yfirtsline+36,"-");}
+    u8g2.setFont(u8g2_font_inr19_mf); // font for value display 
+     if (frame[16]&0x04){u8g2.drawStr(4,yfirtsline+36,"+" );} // polarity sign
+    else if (frame[16]&0x40) {u8g2.drawStr(4,yfirtsline+36,"-");}
     
      j =0;
 
@@ -326,11 +285,11 @@ void transcode() {               // the host drops a data frame every 30ms. the 
         switch(lvalintU16)
         {
         case 0x2288:
-          u8g2.drawXBM( 138, yfirtsline+20, R_EDGE_width, R_EDGE_height, R_EDGE_bits);
+          u8g2.drawXBMP( 138, yfirtsline+20, R_EDGE_width, R_EDGE_height, R_EDGE_bits);
           value[0] = ' ';
           break;
         case 0x8282:
-          u8g2.drawXBM( 138, yfirtsline+20, F_EDGE_width, F_EDGE_height, F_EDGE_bits);
+          u8g2.drawXBMP( 138, yfirtsline+20, F_EDGE_width, F_EDGE_height, F_EDGE_bits);
           value[0] = ' ';
           break;
         case 0x0145:
@@ -373,11 +332,11 @@ void transcode() {               // the host drops a data frame every 30ms. the 
         switch(lvalintU16)
         {
         case 0x2288:
-          u8g2.drawXBM( 152, yfirtsline+20, R_EDGE_width, R_EDGE_height, R_EDGE_bits);
+          u8g2.drawXBMP( 152, yfirtsline+20, R_EDGE_width, R_EDGE_height, R_EDGE_bits);
           value[1] = ' ';
           break;
         case 0x8282:
-          u8g2.drawXBM( 152, yfirtsline+20, F_EDGE_width, F_EDGE_height, F_EDGE_bits);
+          u8g2.drawXBMP( 152, yfirtsline+20, F_EDGE_width, F_EDGE_height, F_EDGE_bits);
           value[1] = ' ';
           break;
         case 0x217:
@@ -399,7 +358,7 @@ void transcode() {               // the host drops a data frame every 30ms. the 
           value[1] = 'A';
           break;
         case 0x7007:      // The omega symbol doesn't exist in the inconsolata font so let's make our own
-          u8g2.drawXBM( 152, yfirtsline+20, OMEGA_width, OMEGA_height, OMEGA_bits);
+          u8g2.drawXBMP( 152, yfirtsline+20, OMEGA_width, OMEGA_height, OMEGA_bits);
           value[1] = ' ';
           break;
         case 0xA00F:
@@ -417,11 +376,9 @@ void transcode() {               // the host drops a data frame every 30ms. the 
 }
 // draw black on white text
 
-void DrawInvStr ( int xpos , int ypos , char DispStr[], int lgth ) {
-    //Serial.print( lgth);
-    u8g2.setFontMode(1);  /* activate transparent font mode */// (sizeof (DispStr)*4)+2
+void DrawInvStr ( int xpos , int ypos , const char *DispStr ) {
     u8g2.setDrawColor(1); /* color 1 for the box */
-    u8g2.drawBox( xpos-2, ypos-6,((lgth*4)+2), 7);
+    u8g2.drawBox( xpos-2, ypos-6,((strlen(DispStr)*4)+2), 7);
     u8g2.setFont( u8g2_font_tom_thumb_4x6_tr);
     u8g2.setDrawColor(0);
     u8g2.drawStr( xpos,ypos,DispStr );
