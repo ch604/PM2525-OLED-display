@@ -1,47 +1,24 @@
-// *********************************************************************************************************************************************//
-//                
-// This program converts the I2C display data of the Fluke/Philips PM2525 multimeter in case the original unobtainium LCD is gone for good 
-// to SPI data for a modern OLED display. 
-//
-//                                 written by Alexis Kerambrun , optimization by Claude Alves
-//
-// It's meant to use a 3,2 inch OLED. Those can be found on Aliexpress for about 17 bucks and exist in different colors.
-// the bus I use here is SPI so be sure you move the jumper resistor from R5 to R6 to set it up to SPI mode ( it can do 4 different modes parallel
-// and serial, 2 of each)
-// 
-// It runs fine on an Arduino Nano making the multimeter fully usable. the display update is a bit slow though. 
-// I Haven't determined if it comes from the processing or the SPI interface.
-//
-// LCD wiring :
-//            
-//            
-//              D5  ->  pin 16  /CS 
-//              D4  ->  pin 15  /RES
-//              D3  ->  pin 14  DC
-//              D13 ->  pin 4   SCK (CLK)
-//              D11 ->  pin 5   Din             
-//              GND ->  pin 1   to 13 
-//              3.3v ->  pin 2   VCC
-//
-// as the arduino are 5V and the display is 3.3V please add 330 ohms resistors in series withe the 5 signals.
-// the I2C side is straight forward. A4 is SDA and A5 is SCL to the PM2525 bus
-// an explanation of the data transfer format can found here : https://www.maximintegrated.com/en/design/technical-documents/app-notes/6/6315.html
-// the decoding table sits in the PM2525 or PM2535 service manual.
-// 
-// modes and symbols are handled (as far as I know) and displayed the same way and layout on the OLED display. All segments are decoded except 
-// the battery symbol I don't use on my meter and the Y3 segment as I don't know it's purpose. They should be easy to add anyways.
-//
-// Hope it helps. I think it can be useful in many applications involving vintage equipment.
-// Please note that I'm an electronics engineer not a programmer so my code might not be written in a 'canonical' way :-)
-
+// This program converts the I2C display data of the Fluke/Philips PM2525 multimeter to SPI data for a modern OLED display. 
+// Original by Alexis Kerambrun, Claude Alves
+// Further optimization by Andrej Walilko
 
 #include <Arduino.h>
 #include <U8g2lib.h>
 #include <SPI.h>
 #include <Wire.h>
 
-    uint8_t frame[20]= {255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255} ; // buffer for i2c received data  
- 
+void receiveEvent(int count);
+void transcode();
+void DrawInvStr(int xpos, int ypos, char DispStr[], int lgth);
+char sevenSeg2char(uint8_t input);
+
+    // The ISR only fills rxFrame and sets flags; loop() copies it to frame[] and renders.
+    volatile uint8_t rxFrame[20] = {255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255}; // written by the I2C ISR
+    volatile uint8_t chunkMask = 0;    // bit0 = 22-byte chunk received, bit1 = 8-byte chunk received
+    uint8_t frame[20]= {255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255} ; // working copy used by transcode()
+    uint8_t lastFrame[20];             // what is currently on screen
+    bool haveLast = false;             // false until the first frame has been drawn
+
     char value[8]={0,0,0,0,0,0,0,0};  // value to display 
 
 // ************************* glyph definitions ***********************
@@ -158,19 +135,37 @@
 
    
 // construtor usage U8G2_SSD1322_NHD_256X64_1_4W_HW_SPI(rotation, cs, dc [, reset]) [page buffer, size = 256 bytes]
+// The _2_ variant (512 bytes) halves the draw passes but leaves only ~110 bytes of stack on a Nano, which is too risky.
     U8G2_SSD1322_NHD_256X64_1_4W_HW_SPI u8g2(U8G2_R2, 5, 3, 4); // OLED init
 
 
 void setup(void) {
  u8g2.begin();
-//Serial.begin(9600);           // start serial interface for debugging purposes only .comment out in real life 
-  
+ u8g2.setBusClock(8000000);       // 8 MHz SPI (Nano max). If the display glitches, lower this.
+//Serial.begin(9600);           // start serial interface for debugging purposes only .comment out in real life
+
   Wire.begin(0x38);                // i2c bus slave address #38 (defaut address of the PCF 8576) A4 is SDA A5 is SCL
   Wire.onReceive(receiveEvent); // register event
- 
+
 }
 void loop(void){
-  
+  uint8_t ready;
+
+  noInterrupts();
+  ready = (chunkMask == 3);       // both chunks of a frame have arrived
+  if (ready) {
+    for (uint8_t k = 0; k < 20; k++) frame[k] = rxFrame[k];
+    chunkMask = 0;
+  }
+  interrupts();
+
+  if (ready && (!haveLast || memcmp(frame, lastFrame, 20) != 0)) {  // only redraw on change
+    memcpy(lastFrame, frame, 20);
+    haveLast = true;
+    //unsigned long t0 = micros();
+    transcode();
+    //Serial.println(micros() - t0);   // render time in us, for profiling
+  }
 }
 // the host drops a data frame every 30ms triggering an event . the received data are stored in frame[] in the right order
 // then decoded to be displayed
@@ -234,7 +229,7 @@ void transcode() {               // the host drops a data frame every 30ms. the 
     if (frame7&0x40){u8g2.drawStr(88+56,yfirtsline,".");}//15
     if (frame7&0x10){u8g2.drawStr(88+60,yfirtsline,".");}//16
     if (frame7&0x20){u8g2.drawStr(88+64,yfirtsline,"|");}//17
-//    
+
     if (frame2&0x10){u8g2.drawStr(172,yfirtsline+10,"2w" );}
     if (frame1&0x04){u8g2.drawStr(180,yfirtsline+10,"4w" );}
     if (frame2&0x40){u8g2.drawStr(180,yfirtsline+20,"HF" );}
@@ -439,30 +434,31 @@ void DrawInvStr ( int xpos , int ypos , char DispStr[], int lgth ) {
 
 void receiveEvent(int count)  // count should be 22 bytes for the first chunk and 8 for the second. total transmission time 3.5 ms
 {
-  uint8_t idx = 0;                    // index for storing frames 
+  uint8_t idx = 0;                    // index for storing frames
   uint8_t data;
 
-  while( Wire.available()) // store all the bytes into the buffer 
+  while( Wire.available()) // store all the bytes into the buffer
   {
     data = Wire.read();
- //   Serial.print(data,HEX);
- 
+
     if (idx > 4)                          // let's drop the 5 first commands
     {
-       if ( count == 22)               // we onlty need 17 bytes (34 nibbles)  of data 
+       if ( count == 22)               // we onlty need 17 bytes (34 nibbles)  of data
        {
-             frame[idx-2] = data;          // get byte in buffer and store in an array from the index 3 
+             rxFrame[idx-2] = data;        // get byte in buffer and store in an array from the index 3
        }
 
-       
+
        if ( count == 8)                // same here we need 3 bytes ( 6 nibbles)
        {
-             frame[idx-5] = data;         // get byte in buffer and store in an array 
-        } 
+             rxFrame[idx-5] = data;       // get byte in buffer and store in an array
+        }
     }
-       idx++;        
+       idx++;
    }
-   transcode();
+   // no drawing here: just flag which chunk arrived. loop() renders once both are in.
+   if (count == 22)     chunkMask |= 1;
+   else if (count == 8) chunkMask |= 2;
 }
 
 
