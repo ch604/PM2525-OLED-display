@@ -419,118 +419,21 @@ void receiveEvent(int count)  // count should be 22 bytes for the first chunk an
 }
 
 
-// seven segments to char conversion
+// seven segments to char conversion (segment code -> character, searched linearly; unknown codes give '?')
+struct SegChar { uint8_t seg; char ch; };
+static const SegChar SEG_TABLE[] PROGMEM = {
+  {0x00,' '}, {0x01,'-'}, {0x02,'\''}, {0x05,'R'}, {0x08,'.'}, {0x12,'\"'},
+  {0x27,'F'}, {0x37,'P'}, {0x50,'1'}, {0x53,'4'}, {0x57,'H'}, {0x70,'7'},
+  {0x73,'Q'}, {0x76,'N'}, {0x77,'A'}, {0x80,'_'}, {0x81,'='}, {0x86,'L'},
+  {0x87,'T'}, {0xA6,'C'}, {0xA7,'E'}, {0xB5,'2'}, {0xC7,'B'}, {0xD3,'Y'},
+  {0xD5,'D'}, {0xD6,'U'}, {0xE3,'5'}, {0xE6,'G'}, {0xE7,'6'}, {0xF0,']'},
+  {0xF1,'3'}, {0xF3,'9'}, {0xF4,'J'}, {0xF5,'@'}, {0xF6,'O'}, {0xF7,'8'}
+};
+
 char sevenSeg2char(uint8_t input)
 {
-  switch(input)
-  {
-  case 0x00:
-    return ' ';
-    break;
-  case 0x01:
-    return '-';
-    break;
-  case 0x02:
-    return '\'';
-    break;
-  case 0x05:
-    return 'R';
-    break;
-  case 0x08:
-    return '.';
-  case 0x12:
-    return '\"';
-    break;
-  case 0x27:
-    return 'F';
-    break;
-  case 0x35:
-    return '?';
-  case 0x37:
-    return 'P';
-    break;
-  case 0x50:
-    return '1';
-    break;
-  case 0x53:
-    return '4';
-    break;
-  case 0x57:
-    return 'H';
-    break;
-  case 0x70:
-    return '7';
-  case 0x73:
-    return 'Q';
-    break;
-  case 0x76:
-    return 'N';
-    break;
-  case 0x77:
-    return 'A';
-    break;
-  case 0x80:
-    return '_';
-    break;
-  case 0x81:
-    return '=';
-  case 0x86:
-    return 'L';
-  case 0x87:
-    return 'T';
-    break;
-  case 0xA6:
-    return 'C';
-    break;
-  case 0xA7:
-    return 'E';
-    break;
-  case 0xB5:
-    return '2';
-    break;
-  case 0xC7:
-    return 'B';
-    break;
-  case 0xD3:
-    return 'Y';
-    break;
-  case 0xD5:
-    return 'D';
-    break;
-  case 0xD6:
-    return 'U';
-    break;
-  case 0xE3:
-    return '5';
-    break;
-  case 0xE6:
-    return 'G';
-    break;
-  case 0xE7:
-    return '6';
-    break;
-  case 0xF0:
-    return ']';
-    break;
-  case 0xF1:
-    return '3';
-    break;
-  case 0xF3:
-    return '9';
-    break;
-  case 0xF4:
-    return 'J';
-    break;
-  case 0xF5:
-    return '@';
-    break;
-  case 0xF6:
-    return 'O';
-    break;
-  case 0xF7:
-    return '8';
-    break;
-  default:
-    return '?';
+  for (uint8_t k = 0; k < NELEM(SEG_TABLE); k++) {
+    if (pgm_read_byte(&SEG_TABLE[k].seg) == input) return (char)pgm_read_byte(&SEG_TABLE[k].ch);
   }
+  return '?';
 }
