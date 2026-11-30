@@ -241,7 +241,7 @@ void transcode() {               // the host drops a data frame every 30ms. the 
     DrawInvStr ( 192,yfirtsline,StrDisp, strlen(StrDisp));}
     if (frame0&0x02){strcpy (StrDisp,"DELTA%");
     DrawInvStr ( 208,yfirtsline,StrDisp, strlen(StrDisp));}
-    if (frame1&0x40){strcpy (StrDisp,"CAL");
+    if (frame1&0x10){strcpy (StrDisp,"CAL");
     DrawInvStr ( 192,yfirtsline+10,StrDisp, strlen(StrDisp));}
     if (frame0&0x01){strcpy (StrDisp,"AX+B");
     DrawInvStr ( 212,yfirtsline+10,StrDisp, strlen(StrDisp));}
@@ -305,8 +305,8 @@ void transcode() {               // the host drops a data frame every 30ms. the 
     // second line actual value display + units
 
     u8g2.setFont(u8g2_font_inr19_mf); // font for  value display 
-     if (frame[16]&0x04){u8g2.drawStr(4,yfirtsline+36,"+" );} // polarity sign
-    else if (frame[16]&0x40) {u8g2.drawStr(4,yfirtsline+36,"-");}
+     if (frame16&0x04){u8g2.drawStr(4,yfirtsline+36,"+" );} // polarity sign
+    else if (frame16&0x40) {u8g2.drawStr(4,yfirtsline+36,"-");}
     
      j =0;
 
